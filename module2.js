@@ -7,8 +7,8 @@
 // console.log(obj);
 
 /**Recieve with obj destructure way */
-const {myname,myage,myid} = require('./module1');
-console.log(myid);
+// const {myname,myage,myid} = require('./module1');
+// console.log(myid);
 
 
 
