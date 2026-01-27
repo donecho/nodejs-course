@@ -1,27 +1,24 @@
 const express = require('express')
 const app = express(); //function
 
+app.set('views','./views')
+app.set('view engine','ejs')
+
 app.get('/',(req,res)=>{
-    res.sendFile('./view/home.html',{root:__dirname})
+    res.render('home')
 });
 
 app.get('/about',(req,res)=>{
-    res.sendFile('./view/about.html',{root:__dirname})
+     res.render('about')
 });
 
 app.get('/contact',(req,res)=>{
-    res.sendFile('./view/contact.html',{root:__dirname})
-});
-
-//redirect
-app.get('/contact-us',(req,res)=>{
-    res.redirect('/contact')
+     res.render('contact')
 });
 
 //404 and use method
 app.use((req,res)=>{
-    res.status(404);
-    res.sendFile('./view/404.html',{root:__dirname});
+   res.status(404).render('404')
 })
 
 app.listen(3000,()=>{
