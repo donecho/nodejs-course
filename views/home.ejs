@@ -11,6 +11,15 @@
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
     </nav>
-    <h1>Hello, This is Html file from view</h1>
+    <h1>Home Page</h1>
+    <h2><% name %></h2>
+    
+    <% if(blogs.length) {%>
+      <% blogs.forEach(blog =>{ %>
+    <h3><%= blog.title  %></h3>
+    <h3><%= blog.intro %></h3>
+      <% }) %> 
+    <% } %>
+
 </body>
 </html>
