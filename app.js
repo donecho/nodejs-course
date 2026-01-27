@@ -13,6 +13,17 @@ app.get('/contact',(req,res)=>{
     res.sendFile('./view/contact.html',{root:__dirname})
 });
 
+//redirect
+app.get('/contact-us',(req,res)=>{
+    res.redirect('/contact')
+});
+
+//404 and use method
+app.use((req,res)=>{
+    res.status(404);
+    res.sendFile('./view/404.html',{root:__dirname});
+})
+
 app.listen(3000,()=>{
     console.log('app is running on port 3000'); 
 })
