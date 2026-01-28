@@ -1,13 +1,25 @@
 const express = require('express')
+let morgan = require('morgan')
 const app = express(); //function
 
 app.set('views','./views')
 app.set('view engine','ejs')
 
-app.use((req,res,next)=>{
-    console.log("First Middleware is running");
-    next()
-})
+
+//custom middleware | This is how to send para and background process
+// let logger = (env) =>{
+    
+//     return (req,res,next) => {
+//         if(env === 'dev'){
+//             console.log(`${req.method} ${req.originalUrl} --`);
+//         }
+//         next()
+// }};
+
+// app.use(logger('dev'))
+
+//package name - morgan
+app.use(morgan('dev'))
 
 app.get('/',(req,res)=>{
     let blogs = [
