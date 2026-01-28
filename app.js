@@ -21,6 +21,9 @@ app.set('view engine','ejs')
 //package name - morgan
 app.use(morgan('dev'))
 
+//link static css
+app.use(express.static('./public'));
+
 app.get('/',(req,res)=>{
     let blogs = [
         {title:'Blog Title 1', intro: 'this is blog intro 1'},

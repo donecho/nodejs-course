@@ -2,7 +2,8 @@
   "dependencies": {
     "ejs": "^4.0.1",
     "express": "^5.2.1",
-    "lodash": "^4.17.23"
+    "lodash": "^4.17.23",
+    "morgan": "^1.10.1"
   },
   "name": "nodejs-course",
   "version": "1.0.0",
