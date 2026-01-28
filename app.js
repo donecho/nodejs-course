@@ -4,6 +4,11 @@ const app = express(); //function
 app.set('views','./views')
 app.set('view engine','ejs')
 
+app.use((req,res,next)=>{
+    console.log("First Middleware is running");
+    next()
+})
+
 app.get('/',(req,res)=>{
     let blogs = [
         {title:'Blog Title 1', intro: 'this is blog intro 1'},
@@ -21,6 +26,12 @@ app.get('/about',(req,res)=>{
         title:"About",
      })
 });
+
+
+app.use((req,res,next)=>{
+    console.log("Second Middleware is running");
+    next()
+})
 
 app.get('/contact',(req,res)=>{
      res.render('contact',{
