@@ -6,12 +6,11 @@
     <title>Document</title>
 </head>
 <body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-    </nav>
-    <h1>Home Page</h1>
+   
+    <%- include('./components/navbar.ejs') %>
+
+    <!-- Secure -->
+    <%- " <h1>Home Page</h1>" %>
     <h2><% name %></h2>
     
     <% if(blogs.length) {%>
