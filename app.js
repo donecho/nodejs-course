@@ -11,22 +11,28 @@ app.get('/',(req,res)=>{
         {title:'Blog Title 3', intro: 'this is blog intro 3'}
     ]
     res.render('home',{
-        name: 'Zin Phyo Thant',
-        blogs
+        blogs,
+        title:"Home"
     })
 });
 
 app.get('/about',(req,res)=>{
-     res.render('about')
+     res.render('about',{
+        title:"About",
+     })
 });
 
 app.get('/contact',(req,res)=>{
-     res.render('contact')
+     res.render('contact',{
+        title:"Contact"
+     })
 });
 
 //404 and use method
 app.use((req,res)=>{
-   res.status(404).render('404')
+   res.status(404).render('404',{
+        title:"Not Found"
+     })
 })
 
 app.listen(3000,()=>{
