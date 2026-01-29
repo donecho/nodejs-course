@@ -1,6 +1,7 @@
 const express = require('express')
 let morgan = require('morgan')
 const mongoose = require('mongoose')
+const expressLayouts = require('express-ejs-layouts')
 const Blog = require('./models/Blog');
 
 const app = express(); //function
@@ -20,6 +21,10 @@ mongoose.connect(mongoUrl).then(()=>{
 
 app.set('views','./views')
 app.set('view engine','ejs')
+
+//layouts package
+app.use(expressLayouts);
+app.set('layout','layouts/default')
 
 
 //custom middleware | This is how to send para and background process
@@ -95,6 +100,12 @@ app.get('/contact',(req,res)=>{
         title:"Contact"
      })
 });
+
+app.get('/blogs/create',(req,res)=>{
+    res.render('blogs/create',{
+        title: 'Blog Create'
+    })
+})
 
 //404 and use method
 app.use((req,res)=>{
