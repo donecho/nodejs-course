@@ -1,6 +1,8 @@
 const express = require('express')
 let morgan = require('morgan')
 const mongoose = require('mongoose')
+const Blog = require('./models/Blog');
+
 const app = express(); //function
 
 //db url
@@ -12,7 +14,7 @@ mongoose.connect(mongoUrl).then(()=>{
         console.log('app is running on port 3000'); 
     })  
 }).catch(e=>{
-    console.log(3);
+    console.log(e);
     
 })
 
@@ -37,6 +39,18 @@ app.use(morgan('dev'))
 
 //link static css
 app.use(express.static('./public'));
+
+//create blog to mongo
+app.get('/add-blog',async(req,res)=>{
+    let blog = new Blog({
+        title : "blog title 1",
+        intro : "blog intro 1",
+        body : "blog body 1"
+    })
+
+    await blog.save();
+    res.send('blog saved');
+})
 
 app.get('/',(req,res)=>{
     let blogs = [
