@@ -1,6 +1,20 @@
 const express = require('express')
 let morgan = require('morgan')
+const mongoose = require('mongoose')
 const app = express(); //function
+
+//db url
+let mongoUrl = "mongodb+srv://zinphyothant:test1234@cluster0.6geedsc.mongodb.net/?appName=Cluster0"
+
+mongoose.connect(mongoUrl).then(()=>{
+    console.log('Connect to db');
+    app.listen(3000,()=>{
+        console.log('app is running on port 3000'); 
+    })  
+}).catch(e=>{
+    console.log(3);
+    
+})
 
 app.set('views','./views')
 app.set('view engine','ejs')
@@ -61,6 +75,3 @@ app.use((req,res)=>{
      })
 })
 
-app.listen(3000,()=>{
-    console.log('app is running on port 3000'); 
-})
