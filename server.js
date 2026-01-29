@@ -1,5 +1,9 @@
 const http = require('http');
 const fs = require('fs');
+const _=require('lodash');
+
+console.log(_.random(20));
+
 
 const server = http.createServer((req,res)=>{
 
@@ -11,11 +15,15 @@ const server = http.createServer((req,res)=>{
             break;
         case '/contact':
             filename = "contact.html";
-              res.statusCode = 200;
+              res.statusCode=200;
+            break;
+        case '/contact-us':
+            res.statusCode = 301;
+            res.setHeader('Location','/contact')
             break;
         case '/about':
             filename = "about.html";
-              res.statusCode = 200;
+            res.statusCode = 200;
             break;
         default:
             filename = "404.html";

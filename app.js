@@ -6,6 +6,8 @@ const Blog = require('./models/Blog');
 
 const app = express(); //function
 
+app.use(express.urlencoded({extended:true}));
+
 //db url
 let mongoUrl = "mongodb+srv://zinphyothant:test1234@cluster0.6geedsc.mongodb.net/?appName=Cluster0"
 
@@ -75,6 +77,19 @@ app.get('/',async(req,res)=>{
     })
 });
 
+app.post('/blogs',async (req,res) => {
+    let {title,intro,body} = req.body;
+
+    let blog = new Blog({
+        title,
+        intro,
+        body
+    });
+
+    await blog.save();
+
+    res.redirect('/');
+});
 
 app.get('/single-blog',async(req,res)=>{
   
