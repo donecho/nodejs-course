@@ -13,7 +13,7 @@ const BlogSchema = mongoose.Schema({
         type : String,
         requred : true
     },
-})
+},{timestamps:true})
 
 const Blog = mongoose.model('Blog',BlogSchema);
 
