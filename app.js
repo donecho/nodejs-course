@@ -2,6 +2,7 @@ const express = require('express');
 let morgan = require('morgan')
 const mongoose = require('mongoose');
 const expressLayouts = require('express-ejs-layouts');
+const blogRoutes = require('./routes/blogRoutes')
 
 const Blog = require('./models/Blog');
 
@@ -29,46 +30,8 @@ app.set('layout', 'layouts/default');
 app.use(morgan('dev'))
 app.use(express.static('public'))
 
-app.get('/add-blog',async (req,res) => {
-    let blog = new Blog({
-        title : "blog title 3",
-        intro : "blog intro 3",
-        body : "blog body 3"
-    });
-
-    await blog.save();
-    res.send('blog saved');
-})
-
-// app.get('/blogs/:id',async (req,res) => {
-//     let id = req.params.id;
-//     let blog = await Blog.findById(id);
-//     res.render('blogs/show',{
-//         blog,
-//         title : "Blog Detail"
-//     })
-// })
-
 app.get('/',async (req,res) => {
-    let blogs = await Blog.find().sort({createdAt : -1});
-    res.render('home',{
-        blogs,
-        title : "Home"
-    })
-});
-
-app.post('/blogs',async (req,res) => {
-    let {title,intro,body} = req.body;
-
-    let blog = new Blog({
-        title,
-        intro,
-        body
-    });
-
-    await blog.save();
-
-    res.redirect('/');
+   res.redirect('/blogs');
 });
 
 app.get('/about',(req,res) => {
@@ -83,39 +46,11 @@ app.get('/contact',(req,res) => {
     });
 });
 
-app.get('/blogs/create',(req,res) => {
-    res.render('blogs/create', {
-        title : 'Blog Create'
-    });
-});
-
-app.post('/blogs/:id/delete',async (req,res,next) => {
-    try {
-        let id = req.params.id;
-        await Blog.findByIdAndDelete(id);
-        res.redirect('/');
-    }catch(e) {
-        console.log(e)
-        next()
-    }
-})
-
-app.get('/blogs/:id',async (req,res,next) => {
-    try {
-        let id = req.params.id;
-        let blog = await Blog.findById(id);
-        res.render('blogs/show',{
-            blog,
-            title : "Blog Detail"
-        })
-    }catch(e) {
-        console.log(e)
-        next()
-    }
-})
+//to call all routers
+app.use('/blogs',blogRoutes);
 
 app.use((req,res)=> {
     res.status(404).render('404', {
         title : "404 Not Found"
-    });
+    }); 
 });
