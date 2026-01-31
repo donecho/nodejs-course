@@ -89,19 +89,29 @@ app.get('/blogs/create',(req,res) => {
     });
 });
 
+app.post('/blogs/:id/delete',async (req,res,next) => {
+    try {
+        let id = req.params.id;
+        await Blog.findByIdAndDelete(id);
+        res.redirect('/');
+    }catch(e) {
+        console.log(e)
+        next()
+    }
+})
+
 app.get('/blogs/:id',async (req,res,next) => {
- try{
-       let id = req.params.id;
-    let blog = await Blog.findById(id);
-    res.render('blogs/show',{
-        blog,
-        title : "Blog Detail"
-    })
- }catch(e){
-    console.log(e);
-    next()
-    
- }
+    try {
+        let id = req.params.id;
+        let blog = await Blog.findById(id);
+        res.render('blogs/show',{
+            blog,
+            title : "Blog Detail"
+        })
+    }catch(e) {
+        console.log(e)
+        next()
+    }
 })
 
 app.use((req,res)=> {
