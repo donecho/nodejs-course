@@ -30,6 +30,17 @@ app.set('layout', 'layouts/default');
 app.use(morgan('dev'))
 app.use(express.static('public'))
 
+app.get('/add-blog',async (req,res) => {
+    let blog = new Blog({
+        title : "blog title 3",
+        intro : "blog intro 3",
+        body : "blog body 3"
+    });
+
+    await blog.save();
+    res.send('blog saved');
+})
+
 app.get('/',async (req,res) => {
    res.redirect('/blogs');
 });
