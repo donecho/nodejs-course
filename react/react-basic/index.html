@@ -18,10 +18,21 @@
 </body>
 <script type="text/babel">
     const Main = () =>{
+
+        let name = "Zin Phyo Thant";
+        let number = 20;
+        let className = "change-class";
+
         return (
-            <div>
-                <h1>Hello This is react</h1>
-                <span>Hi There</span>
+            //this is main section
+            <div className={className}>
+                <h1>{name}</h1>
+                <h2>{number}</h2>
+                <p>{new Date().toDateString()}</p>
+
+                <button onClick={(e)=>{
+                    console.log(e); 
+                }}>Click Me</button>
             </div>
 
         )
