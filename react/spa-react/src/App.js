@@ -5,6 +5,7 @@ import PostsList from './components/PostsList/index.js';
 import Modal from './components/Modal/index.js';
 
 function App() {
+  let [showModal, setShowModal] = useState(false);
 
   //  let name = "Zin Phyo Thant";
   let [name,setName] = useState('Zin Phyo Thant');
@@ -25,16 +26,17 @@ function App() {
 
   return (
     <>
-      <Navbar/>
+      <Navbar setShowModal={setShowModal}/>
       <PostsList posts={posts}/>
       {/* <Modal>
            <h1>Zoom class is available now.</h1>
             <p>feel free to <a href="">join</a> here</p>
         </Modal> */}
-       <Modal>
+       {showModal && <Modal>
           <h1>Terms and Conditions</h1>
           <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facere consequatur fuga excepturi, eum laudantium quidem esse quia temporibus sapiente! Voluptate sed quas, eligendi eveniet soluta quisquam atque magnam tempora nobis.</p>
-        </Modal>    
+          <button onClick={()=>setShowModal(false)}>Close</button>
+        </Modal>}   
     </>
   )
 }
