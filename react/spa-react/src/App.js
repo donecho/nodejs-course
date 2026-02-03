@@ -13,11 +13,13 @@ function App() {
   let [posts,setPosts] = useState([
     {
       id : 1,
-      title : 'First post'
+      title : 'First post',
+      status:"dropped"
     },
      {
       id : 2,
-      title : 'Second post'
+      title : 'Second post',
+      status:"upcoming"
     }
   ]);
 

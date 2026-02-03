@@ -1,20 +1,28 @@
 import React, { useState } from 'react'
-import {useRef} from 'react';
 import './index.css';
+import { values } from 'lodash';
 export default function Index({addPost}) {
 
-   let title = useRef();
+    let [title,setTitle] = useState("");
+    let [status,setStatus] = useState('upcoming');
+
+    // let onChangeHandler =(e) =>{
+    //     setTitle(e.target.value);
+    // }
+
     let resetForm = () =>{
-        title.current.value ='';
+        setTitle('');
         console.log('updated successfully');   
     }
 
     let upload_post =(e) =>{
         e.preventDefault()
+        // console.log("Hit");
 
         let post = {
             id:Math.floor(Math.random()*10000),
-            title:title.current.value
+            title:title,
+            status:status
         }
         resetForm();
         addPost(post);
@@ -25,7 +33,15 @@ export default function Index({addPost}) {
     <h1>Create Post</h1>
     <div className="form-control">
         <label htmlFor="">Title</label>
-        <input type="text" ref={title}/>
+        <input type="text" onChange={(e) => setTitle(e.target.value)} value = {title}/>
+    </div>
+     <div className="form-control">
+    <label htmlFor="">Status</label>
+    <select name="" id="" value={status} onChange={(e)=>setStatus(e.target.value)}>
+        <option value="dropped">Dropped</option>
+        <option value="ongoing">Ongoing</option>
+        <option value="upcoming">Upcoming</option>
+    </select>
     </div>
     <div className="form-control">
         <button type='submit'>Post Now</button>
@@ -33,3 +49,5 @@ export default function Index({addPost}) {
    </form>
   )
 }
+  
+
