@@ -1,5 +1,5 @@
 body {
-  background-color: lightgreen;
+  background-color: whitesmoke;
 }
 
 code {
@@ -7,3 +7,10 @@ code {
     monospace;
 }
 
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
