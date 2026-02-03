@@ -1,11 +1,9 @@
-
 import './App.css';
+import TripList from './components/Triplist/index.js'
 
 function App() {
   return (
-    <div className="App">
-      <h1>Hello World</h1>
-    </div>
+    <TripList/>
   );
 }
 
