@@ -1,11 +1,6 @@
 {
   "todos": [
     {
-      "id": "27d8abaa-1862-4bc6-8a9d-4c19cb1a8f38",
-      "title": "One",
-      "completed": false
-    },
-    {
       "id": "f532c9c2-3c97-487f-ba44-c69ff39f4f7d",
       "title": "Two",
       "completed": false
