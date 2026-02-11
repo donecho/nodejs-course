@@ -18,10 +18,21 @@ export default function Todo({todo,deleteTodo,updateTodo}) {
     
  }
 
+ let handleCheckbox =()=>{
+    let updatedTodo ={
+        id: todo.id,
+        title,
+        completed:!todo.completed
+    }
+    updateTodo(updatedTodo);
+    setEdit(false);
+    
+ }
+
   return (
     <li className="todo-item-container">
         <div className="todo-item">
-            <input type="checkbox" />
+            <input type="checkbox" checked={todo.completed} onChange={handleCheckbox} />
                 {!isEdit && <span onDoubleClick={()=>setEdit(true)} className={`todo-item-label ${todo.completed ? 'line-through' : ''}`}>
                 {todo.title}
                 </span>}
