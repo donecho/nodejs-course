@@ -77,7 +77,22 @@ function App() {
     })
   }
 
-  let remainingCount = todos.filter(t=>!t.completed).length
+  let remainingCount = todos.filter(t=>!t.completed).length;
+
+  let clearCompleted = () =>{
+    //server
+    todos.forEach(t=>{
+      if(t.completed){
+        deleteTodo(t.id)
+      }
+    })
+    //client
+    setTodos((prevState)=>{
+      return prevState.filter(t=> !t.completed)
+    })
+  }
+
+
 
   return (
     <div className="todo-app-container">
@@ -87,8 +102,8 @@ function App() {
         <TodoList todos={todos} deleteTodo={deleteTodo} updateTodo={updateTodo}/>
         <CheckAllAndRemaining remainingCount={remainingCount} checkAll={checkAll}/>
         <div className="other-buttons-container">
-          <TodoFilters/>
-          <ClearCompletedBtn/>
+          <TodoFilters />
+          <ClearCompletedBtn clearCompleted={clearCompleted}/>
         </div>
       </div>
     </div>
