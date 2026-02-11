@@ -5,19 +5,33 @@ import TodoList from './components/TodoList.js';
 import CheckAllAndRemaining from './components/CheckAllAndRemaining.js';
 import TodoFilters from './components/TodoFilters.js';
 import ClearCompletedBtn from './components/ClearCompletedBtn.js';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 function App() {
 
   let [ todos, setTodos ] = useState([]);
+  let [ filteredTodos, setFilteredTodos ] = useState(todos);
 
   useEffect(() => {
     fetch('http://localhost:3001/todos')
     .then(res => res.json())
     .then((todos) => {
       setTodos(todos)
+      setFilteredTodos(todos);
     })
   }, [])
+
+  let filterBy = useCallback((filter) => {
+    if(filter === 'All') {
+      setFilteredTodos(todos);
+    }
+    if(filter === 'Active') {
+      setFilteredTodos(todos.filter(t => !t.completed))
+    }
+    if(filter === 'Completed') {
+      setFilteredTodos(todos.filter(t => t.completed))
+    }
+  },[todos])
 
 
   let addTodo = (todo) => {
@@ -42,67 +56,58 @@ function App() {
     })
   }
 
-  let updateTodo = (todo) =>{
-
-    //server
-     fetch(`http://localhost:3001/todos/${todo.id}` ,{
+  let updateTodo = (todo) => {
+    fetch(`http://localhost:3001/todos/${todo.id}` ,{
       method : "PATCH",
       headers: {
         'Content-Type': 'application/json'
       },
       body : JSON.stringify(todo)
     })
-    //client
-    setTodos(prevState=>{
-      return prevState.map(t=>{
-        if(t.id===todo.id){
+    setTodos(prevState => {
+      return prevState.map(t => {
+        if(t.id === todo.id) {
           return todo
         }
         return t;
-      })
+      });// [updatedTodo,todo,todo]
     })
   }
 
-  let checkAll = () =>{
-    //server
-    todos.forEach(t=>{
+  let checkAll = () => {
+    todos.forEach(t => {
       t.completed = true;
-      updateTodo(t);
+      updateTodo(t)
     })
-    //client
-    setTodos((prevState)=>{
-      return prevState.map(t=>{
-        return {...t,completed:true};
+    setTodos((prevState) => {
+      return prevState.map(t => {
+        return {...t,completed : true};
       })
     })
   }
 
-  let remainingCount = todos.filter(t=>!t.completed).length;
-
-  let clearCompleted = () =>{
-    //server
-    todos.forEach(t=>{
-      if(t.completed){
-        deleteTodo(t.id)
-      }
+  let clearCompleted = () => {
+    todos.forEach(t => {
+     if(t.completed) {
+      deleteTodo(t.id)
+     }
     })
-    //client
-    setTodos((prevState)=>{
-      return prevState.filter(t=> !t.completed)
+    setTodos((prevState) => {
+      return prevState.filter(t => !t.completed)
     })
   }
 
-
+  let remainingCount = todos.filter(t => !t.completed).length
 
   return (
     <div className="todo-app-container">
       <div className="todo-app">
         <h2>Todo App</h2>
         <TodoForm addTodo={addTodo}/>
-        <TodoList todos={todos} deleteTodo={deleteTodo} updateTodo={updateTodo}/>
+        <TodoList todos={filteredTodos} deleteTodo={deleteTodo} updateTodo={updateTodo}/>
         <CheckAllAndRemaining remainingCount={remainingCount} checkAll={checkAll}/>
         <div className="other-buttons-container">
-          <TodoFilters />
+          <TodoFilters filterBy={filterBy}/>
           <ClearCompletedBtn clearCompleted={clearCompleted}/>
         </div>
       </div>
