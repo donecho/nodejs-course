@@ -9,34 +9,45 @@ import { useEffect, useState } from 'react';
 
 function App() {
 
-  let [todos,setTodos] = useState([]);
-  useEffect(()=>{
+  let [ todos, setTodos ] = useState([]);
+
+  useEffect(() => {
     fetch('http://localhost:3001/todos')
     .then(res => res.json())
-    .then((todos)=>{
+    .then((todos) => {
       setTodos(todos)
     })
-  },[])
+  }, [])
 
-  let addTodo = (todo) =>{
-    //update data at server side
-     fetch('http://localhost:3001/todos',{
-      method: "POST",
-      headers:{
-        'Content-Type' : 'application/json'
+
+  let addTodo = (todo) => {
+    fetch('http://localhost:3001/todos' ,{
+      method : "POST",
+      headers: {
+        'Content-Type': 'application/json'
       },
       body : JSON.stringify(todo)
-     })
-    //update data at clinet side
-    setTodos(prevState=>[...prevState,todo])
+    })
+    setTodos(prevState => [...prevState,todo])
+  }
+
+  let deleteTodo = (todoId) => {
+    fetch(`http://localhost:3001/todos/${todoId}`,{
+      method : "DELETE"
+    })
+    setTodos(prevState => {
+      return prevState.filter(todo => {
+        return todo.id !== todoId
+      });// [todo,todo]
+    })
   }
 
   return (
     <div className="todo-app-container">
       <div className="todo-app">
         <h2>Todo App</h2>
-        <TodoForm addTodo = {addTodo}/>
-        <TodoList todos = {todos}/>
+        <TodoForm addTodo={addTodo}/>
+        <TodoList todos={todos} deleteTodo={deleteTodo}/>
         <CheckAllAndRemaining/>
         <div className="other-buttons-container">
           <TodoFilters/>

@@ -2,20 +2,17 @@ import React, { useState } from 'react'
 
 export default function TodoForm({addTodo}) {
 
-    let [title,setTtile] = useState('');
+    let [title,setTitle] = useState('');
 
     let handleSubmit = (e) => {
         e.preventDefault();
         let todo = {
-            id:Math.random(),
+            id: crypto.randomUUID(),
             title,
-            completed:false
-        }
-    //  add todo
-    addTodo(todo);
-    // clear todo
-    setTtile('');
-        
+            completed : false
+        };
+        addTodo(todo)
+        setTitle('');
     }
 
     return (
@@ -24,7 +21,7 @@ export default function TodoForm({addTodo}) {
             type="text"
             className="todo-input"
             placeholder="What do you need to do?"
-            onChange={e=>setTtile(e.target.value)}
+            onChange={ e => setTitle(e.target.value)}
             value={title}
             />
         </form>
