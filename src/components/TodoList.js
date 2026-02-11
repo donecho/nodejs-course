@@ -7,6 +7,7 @@ export default function TodoList({todos}) {
                <li className="todo-item-container" key={todo.id}>
                 <div className="todo-item">
                     <input type="checkbox" />
+                    
                     <span className={`todo-item-label ${todo.completed ? 'line-through' : ''}`}>
                         {todo.title}
                     </span>
