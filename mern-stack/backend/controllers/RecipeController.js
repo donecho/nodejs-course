@@ -1,4 +1,5 @@
 const Recipe = require("../models/Recipe");
+const mongoose = require('mongoose');
 
 const RecipeController = {
     //get all api
@@ -10,7 +11,6 @@ const RecipeController = {
     //post store api //recipe create
     store : async (req,res) =>{
             const {title,description,ingredients} = req.body;
-
             const recipe = await Recipe.create({
                 title,
                 description,
@@ -23,10 +23,16 @@ const RecipeController = {
     show : async (req,res) =>{
         try{
             let id = req.params.id;
+             if(!mongoose.Types.ObjectId.isValid(id)){
+                return res.status(400).json({msg:"Not a valid id"});
+            }
             let recipe = await Recipe.findById(id);
+            if(!recipe){
+                return res.status(404).json({msg:"Recipe not found"});
+            }
             return res.json(recipe);
         }catch(e){
-            return res.status(404).json({msg:"Recipe not found"});
+            return res.status(500).json({msg:"Internet Server Error"});
         }
     },
     destroy : (req,res) =>{
