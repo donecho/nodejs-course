@@ -3,7 +3,7 @@ require('dotenv').config()
 const morgan = require('morgan')
 const recipesRoutes = require('./routes/recipes');
 const mongoose = require('mongoose');
-
+const cors = require('cors')
 const app = express();
 
 const dns = require("node:dns/promises");
@@ -17,6 +17,7 @@ mongoose.connect(process.env.MONGO_URIL).then(() => {
     })
 });
 
+app.use(cors());//local development ---warning
 app.use(express.json());
 app.use(morgan('dev'))
 
