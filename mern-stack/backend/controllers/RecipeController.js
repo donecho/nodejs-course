@@ -1,12 +1,14 @@
 const Recipe = require("../models/Recipe");
 
 const RecipeController = {
+    //get all api
     index : async (req,res) =>{
         let recipes = await Recipe.find().sort({createdAt:-1});
         return res.json(recipes);
     },
+
+    //post store api //recipe create
     store : async (req,res) =>{
-        try{
             const {title,description,ingredients} = req.body;
 
             const recipe = await Recipe.create({
@@ -15,10 +17,9 @@ const RecipeController = {
                 ingredients
             });
             return res.json(recipe);
-        }catch(e) {
-            return res.status(400).json({msg:"Invalid Fields"});
-        }
     },
+
+    //get single recipe
     show : async (req,res) =>{
         try{
             let id = req.params.id;
