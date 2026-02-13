@@ -7,10 +7,8 @@ const mongoose = require('mongoose');
 const app = express();
 
 const dns = require("node:dns/promises");
-
 // Force public DNS servers
 dns.setServers(["1.1.1.1", "8.8.8.8"]);
-
 
 mongoose.connect(process.env.MONGO_URIL).then(() => {
     console.log('connected to db');
@@ -19,6 +17,7 @@ mongoose.connect(process.env.MONGO_URIL).then(() => {
     })
 });
 
+app.use(express.json());
 app.use(morgan('dev'))
 
 app.get('/', (req,res) => {
