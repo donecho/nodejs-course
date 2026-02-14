@@ -10,6 +10,7 @@ const RecipeController = {
         let recipes = await Recipe
         .find()
         .skip((page-1)*limit) //12
+        .limit(limit)
         .sort({createdAt:-1});
         return res.json(recipes);
     },
