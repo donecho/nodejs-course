@@ -1,48 +1,48 @@
-import { StrictMode } from 'react'
-import ReactDOM from "react-dom/client";
-import './index.css'
+import React from 'react'
+import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import Home from './pages/Home.jsx';
+import About from './pages/About.jsx';
+import Contact from './pages/Contact.jsx';
+import RecipeForm from './pages/RecipeForm.jsx';
+
 import {
   createBrowserRouter,
   RouterProvider,
-} from "react-router";
-import Home from './pages/Home.jsx';
-import About from "./pages/About.jsx";
-import Contact from './pages/Contact.jsx';
-import RecipeForm from './pages/RecipeForm.jsx';
+} from "react-router-dom";
+import './index.css'
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element:<App/>,
-    children:[
+    element: <App />,
+    children: [
       {
-        path:"/", //http://127.0.0.1:5173/
-        element:<Home/>
-      },
-       {
-        path:"/about", 
-        element:<About/>
+        path: "/", //http://localhost:5173/
+        element: <Home />
       },
       {
-        path:"/contact", 
-        element:<Contact/>
+        path: "/about", //http://localhost:5173/about
+        element: <About />
       },
-       {
-        path:"/recipes/create", 
-        element:<RecipeForm/>
+      {
+        path: "/contact", //http://localhost:5173/contact
+        element: <Contact />
       },
-       {
-        path:"/recipes/edit/:id", 
-        element:<RecipeForm/>
-      }
-
+      {
+        path: "/recipes/create", //http://localhost:5173/recipes/create
+        element: <RecipeForm />
+      },
+      {
+        path: "/recipes/edit/:id", //http://localhost:5173/recipes/edit/id
+        element: <RecipeForm />
+      },
     ]
   },
 ]);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <StrictMode>
+  <React.StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </React.StrictMode>,
 )
